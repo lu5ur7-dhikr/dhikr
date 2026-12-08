@@ -124,7 +124,7 @@ function render(){
   document.getElementById('monthSub').innerHTML=tot>=GOAL?'<span class="ok">✓ تم الوصول إلى المليون، بارك الله فيك</span>':'المتبقي: '+N(left)+' (اليوم '+N(day)+' من '+N(dim)+')';
   document.getElementById('barI').style.width=Math.min(100,tot/GOAL*100)+'%';
   const daysLeft=dim-day+1;
-  document.getElementById('pace').textContent=tot>=GOAL?'':'المطلوب يوميًا لإكمال المليون: '+N(Math.ceil(left/daysLeft))+' · '+N(Math.round(tot/GOAL*1000)/10)+'٪ مكتمل';
+  document.getElementById('pace').innerHTML=tot>=GOAL?'':'المطلوب يوميًا لإكمال المليون: '+N(Math.ceil(left/daysLeft))+'<br>نسبة الإنجاز: '+N(Math.round(tot/GOAL*1000)/10)+'٪';
   document.getElementById('todayTxt').textContent='اليوم: '+N(today);
   const months={};ZIKR.forEach(x=>{for(const k in S.d[x.id]){const m=k.slice(0,7);if(m!==mk)(months[m]=months[m]||{})[x.id]=1}});
   const ms=Object.keys(months).sort().reverse();
