@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0f3d3e">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -14,79 +14,134 @@
 <title>عداد الأذكار</title>
 <style>
 :root{--bg:#0f3d3e;--card:#14504f;--accent:#e9c46a;--text:#f4f1de;--mute:#a9c5c0}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
-html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font-family:-apple-system,"Geeza Pro","Segoe UI",Tahoma,sans-serif}
-body{padding:env(safe-area-inset-top) 16px calc(env(safe-area-inset-bottom) + 16px);display:flex;flex-direction:column;max-width:520px;margin:0 auto}
-h1{font-size:22px;text-align:center;margin:18px 0 12px;font-weight:600}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,"Geeza Pro","Segoe UI",Tahoma,sans-serif}
+body{padding:calc(env(safe-area-inset-top) + 8px) 16px calc(env(safe-area-inset-bottom) + 24px);max-width:520px;margin:0 auto}
+h1{font-size:22px;text-align:center;margin:12px 0;font-weight:600}
 .tabs{display:flex;gap:8px;margin-bottom:14px}
 .tab{flex:1;padding:10px 4px;border-radius:12px;background:var(--card);border:2px solid transparent;color:var(--mute);font-size:14px;text-align:center;font-family:inherit;line-height:1.4}
 .tab.on{border-color:var(--accent);color:var(--text)}
-.tab small{display:block;font-size:12px;opacity:.8}
-.main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+.tab small{display:block;font-size:12px;opacity:.85}
 .name{font-size:24px;color:var(--accent);text-align:center}
-.phrase{font-size:20px;text-align:center;color:var(--text);min-height:30px}
-.tap{width:min(72vw,300px);height:min(72vw,300px);border-radius:50%;border:none;background:radial-gradient(circle at 35% 30%,#1f7a77,#14504f);color:var(--text);font-size:84px;font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.35),inset 0 0 0 6px rgba(233,196,106,.35);font-family:inherit;transition:transform .08s}
+.phrase{font-size:18px;text-align:center;margin:6px 0 14px}
+.box{background:var(--card);border-radius:16px;padding:14px;margin-bottom:12px}
+.big{font-size:34px;text-align:center;font-weight:700}
+.sub{font-size:14px;color:var(--mute);text-align:center;margin-top:4px}
+.bar{height:12px;background:#0f3d3e;border-radius:8px;overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s}
+.pace{font-size:13px;color:var(--mute);text-align:center;margin-top:8px}
+.ok{color:var(--accent)}
+.entry{display:flex;gap:8px;margin-top:10px}
+input{flex:1;min-width:0;font-size:22px;padding:12px;border-radius:12px;border:1px solid #2a7370;background:#0f3d3e;color:var(--text);text-align:center;font-family:inherit}
+.btn{padding:12px 16px;border-radius:12px;border:none;background:var(--accent);color:#0f3d3e;font-size:16px;font-weight:700;font-family:inherit}
+.btn.ghost{background:transparent;color:var(--mute);border:1px solid #2a7370;font-weight:400;font-size:14px}
+.tap{display:block;margin:6px auto 0;width:150px;height:150px;border-radius:50%;border:none;background:radial-gradient(circle at 35% 30%,#1f7a77,#14504f);color:var(--text);font-size:44px;font-weight:700;box-shadow:inset 0 0 0 5px rgba(233,196,106,.35);font-family:inherit}
 .tap:active{transform:scale(.95)}
-.goal{width:100%;text-align:center;color:var(--mute);font-size:15px}
-.bar{height:8px;background:var(--card);border-radius:8px;overflow:hidden;margin-top:8px}
-.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
-.row{display:flex;gap:10px;margin-top:10px}
-.btn{flex:1;padding:12px;border-radius:12px;border:1px solid var(--card);background:transparent;color:var(--mute);font-size:15px;font-family:inherit}
-.done{color:var(--accent)}
+.lbl{font-size:14px;color:var(--mute);margin-bottom:2px}
+.hist div{display:flex;justify-content:space-between;font-size:14px;padding:6px 0;border-bottom:1px solid #1d6361}
+.row{display:flex;gap:8px;margin-top:8px}
 </style>
 </head>
 <body>
 <h1>عداد الأذكار</h1>
 <div class="tabs" id="tabs"></div>
-<div class="main">
-  <div class="name" id="name"></div>
-  <div class="phrase" id="phrase"></div>
-  <button class="tap" id="tap" aria-label="عد">0</button>
-  <div class="goal"><span id="goalTxt"></span><div class="bar"><i id="barI"></i></div></div>
+<div class="name" id="name"></div>
+<div class="phrase" id="phrase"></div>
+
+<div class="box">
+  <div class="lbl" id="monthLbl"></div>
+  <div class="big" id="monthTot"></div>
+  <div class="sub" id="monthSub"></div>
+  <div class="bar"><i id="barI"></i></div>
+  <div class="pace" id="pace"></div>
 </div>
-<div class="row">
-  <button class="btn" id="reset">تصفير هذا الذكر</button>
-  <button class="btn" id="goalBtn">تغيير الهدف</button>
+
+<div class="box">
+  <div class="lbl">أضف عدد اليوم</div>
+  <div class="sub" style="margin:0 0 4px" id="todayTxt"></div>
+  <div class="entry">
+    <input id="num" type="text" inputmode="numeric" pattern="[0-9]*" placeholder="مثال: ٥٠٠٠" autocomplete="off">
+    <button class="btn" id="add">إضافة</button>
+  </div>
+  <div class="row">
+    <button class="btn ghost" id="setDay" style="flex:1">ضبط إجمالي اليوم بهذا الرقم</button>
+    <button class="btn ghost" id="undo" style="flex:1">تراجع عن آخر إضافة</button>
+  </div>
 </div>
+
+<div class="box">
+  <div class="lbl" style="text-align:center">أو عدّ بالضغط (كل ضغطة تُضاف لليوم)</div>
+  <button class="tap" id="tap" aria-label="عد">+١</button>
+</div>
+
+<div class="box hist">
+  <div class="lbl">الشهور السابقة</div>
+  <div id="hist"></div>
+</div>
+
 <script>
+const GOAL=1000000;
 const ZIKR=[
- {id:'istighfar',name:'الاستغفار',phrase:'أستغفر الله وأتوب إليه',goal:100},
- {id:'baqiyat',name:'الباقيات الصالحات',phrase:'سبحان الله، والحمد لله، ولا إله إلا الله، والله أكبر',goal:100},
- {id:'salat',name:'الصلاة على النبي ﷺ',phrase:'اللهم صلِّ وسلم على نبينا محمد',goal:100}
+ {id:'istighfar',name:'الاستغفار',phrase:'أستغفر الله وأتوب إليه'},
+ {id:'baqiyat',name:'الباقيات الصالحات',phrase:'سبحان الله، والحمد لله، ولا إله إلا الله، والله أكبر'},
+ {id:'salat',name:'الصلاة على النبي ﷺ',phrase:'اللهم صلِّ وسلم على نبينا محمد'}
 ];
-const KEY='dhikr.v1';
-const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+const KEY='dhikr.v2';
+const nf=new Intl.NumberFormat('ar-EG');
+const N=x=>nf.format(x);
+const pad=n=>String(n).padStart(2,'0');
+const now=()=>new Date();
+const mkey=(d=now())=>d.getFullYear()+'-'+pad(d.getMonth()+1);
+const dkey=(d=now())=>mkey(d)+'-'+pad(d.getDate());
+const monthNames=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
 let S;
 try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
-S=S||{cur:0,c:{},g:{}};
-ZIKR.forEach(z=>{S.c[z.id]=S.c[z.id]||{n:0,total:0,day:today()};if(!S.g[z.id])S.g[z.id]=z.goal});
+if(!S){S={cur:0,d:{},log:{}};
+  try{const o=JSON.parse(localStorage.getItem('dhikr.v1'));if(o&&o.c){ZIKR.forEach(z=>{if(o.c[z.id]&&o.c[z.id].n){S.d[z.id]={};S.d[z.id][dkey()]=o.c[z.id].n}})}}catch(e){}}
+ZIKR.forEach(z=>{S.d[z.id]=S.d[z.id]||{};S.log[z.id]=S.log[z.id]||[]});
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
-function roll(){ZIKR.forEach(z=>{const c=S.c[z.id];if(c.day!==today()){c.day=today();c.n=0}})}
-const nf=new Intl.NumberFormat('ar-EG');
+function monthTotal(id,mk){let t=0;const d=S.d[id];for(const k in d)if(k.startsWith(mk+'-'))t+=d[k];return t}
+function parse(v){
+  v=String(v).replace(/[٠-٩]/g,c=>c.charCodeAt(0)-1632).replace(/[۰-۹]/g,c=>c.charCodeAt(0)-1776).replace(/[^0-9]/g,'');
+  return v?parseInt(v,10):0;
+}
+function addTo(id,n){
+  if(n<=0)return;const k=dkey();
+  S.d[id][k]=(S.d[id][k]||0)+n;S.log[id].push({k,n});
+  if(S.log[id].length>200)S.log[id].shift();
+  save();render();
+}
 function render(){
-  roll();
-  const z=ZIKR[S.cur],c=S.c[z.id],g=S.g[z.id];
-  document.getElementById('tabs').innerHTML=ZIKR.map((x,i)=>`<button class="tab ${i===S.cur?'on':''}" data-i="${i}">${x.name}<small>${nf.format(S.c[x.id].n)}</small></button>`).join('');
+  const z=ZIKR[S.cur],id=z.id,d=now(),mk=mkey(d),tk=dkey(d);
+  document.getElementById('tabs').innerHTML=ZIKR.map((x,i)=>`<button class="tab ${i===S.cur?'on':''}" data-i="${i}">${x.name}<small>${N(monthTotal(x.id,mk))}</small></button>`).join('');
   document.getElementById('name').textContent=z.name;
   document.getElementById('phrase').textContent=z.phrase;
-  document.getElementById('tap').textContent=nf.format(c.n);
-  const done=c.n>=g;
-  document.getElementById('goalTxt').innerHTML=(done?'<span class="done">✓ اكتمل الهدف اليومي</span> · ':'')+'الهدف اليومي: '+nf.format(Math.min(c.n,g))+' / '+nf.format(g)+' · الإجمالي: '+nf.format(c.total);
-  document.getElementById('barI').style.width=Math.min(100,c.n/g*100)+'%';
+  const tot=monthTotal(id,mk),today=S.d[id][tk]||0;
+  const dim=new Date(d.getFullYear(),d.getMonth()+1,0).getDate(),day=d.getDate();
+  document.getElementById('monthLbl').textContent='إجمالي شهر '+monthNames[d.getMonth()]+' '+d.getFullYear();
+  document.getElementById('monthTot').textContent=N(tot)+' / '+N(GOAL);
+  const left=Math.max(0,GOAL-tot);
+  document.getElementById('monthSub').innerHTML=tot>=GOAL?'<span class="ok">✓ تم الوصول إلى المليون، بارك الله فيك</span>':'المتبقي: '+N(left)+' (اليوم '+N(day)+' من '+N(dim)+')';
+  document.getElementById('barI').style.width=Math.min(100,tot/GOAL*100)+'%';
+  const daysLeft=dim-day+1;
+  document.getElementById('pace').textContent=tot>=GOAL?'':'المطلوب يوميًا لإكمال المليون: '+N(Math.ceil(left/daysLeft))+' · '+N(Math.round(tot/GOAL*1000)/10)+'٪ مكتمل';
+  document.getElementById('todayTxt').textContent='اليوم: '+N(today);
+  const months={};ZIKR.forEach(x=>{for(const k in S.d[x.id]){const m=k.slice(0,7);if(m!==mk)(months[m]=months[m]||{})[x.id]=1}});
+  const ms=Object.keys(months).sort().reverse();
+  document.getElementById('hist').innerHTML=ms.length?ms.map(m=>{const[y,mo]=m.split('-');return `<div><span>${monthNames[+mo-1]} ${y}</span><span>${monthTotal(id,m)>=GOAL?'✓ ':''}${N(monthTotal(id,m))}</span></div>`}).join(''):'<div class="sub" style="text-align:center">لا يوجد بعد</div>';
 }
 document.getElementById('tabs').addEventListener('click',e=>{const t=e.target.closest('.tab');if(!t)return;S.cur=+t.dataset.i;save();render()});
-document.getElementById('tap').addEventListener('click',()=>{
-  const z=ZIKR[S.cur],c=S.c[z.id];c.n++;c.total++;
-  if(navigator.vibrate)navigator.vibrate(c.n===S.g[z.id]?[60,40,60]:12);
-  save();render();
+document.getElementById('add').addEventListener('click',()=>{const i=document.getElementById('num');const n=parse(i.value);if(n>0){addTo(ZIKR[S.cur].id,n);i.value='';i.blur()}});
+document.getElementById('num').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('add').click()});
+document.getElementById('setDay').addEventListener('click',()=>{
+  const i=document.getElementById('num');const raw=i.value.trim();if(!raw)return;const n=parse(raw);const id=ZIKR[S.cur].id;
+  if(confirm('ضبط إجمالي اليوم ليصبح '+N(n)+'؟')){S.d[id][dkey()]=n;S.log[id]=S.log[id].filter(x=>x.k!==dkey());save();i.value='';render()}
 });
-document.getElementById('reset').addEventListener('click',()=>{
-  const z=ZIKR[S.cur];if(confirm('تصفير عداد '+z.name+' لليوم؟')){S.c[z.id].n=0;save();render()}
+document.getElementById('undo').addEventListener('click',()=>{
+  const id=ZIKR[S.cur].id,l=S.log[id];if(!l.length)return;const x=l[l.length-1];
+  if(confirm('التراجع عن إضافة '+N(x.n)+'؟')){l.pop();S.d[id][x.k]=Math.max(0,(S.d[id][x.k]||0)-x.n);save();render()}
 });
-document.getElementById('goalBtn').addEventListener('click',()=>{
-  const z=ZIKR[S.cur];const v=parseInt(prompt('الهدف اليومي لـ '+z.name,S.g[z.id]),10);
-  if(v>0){S.g[z.id]=v;save();render()}
-});
+document.getElementById('tap').addEventListener('click',()=>{if(navigator.vibrate)navigator.vibrate(10);addTo(ZIKR[S.cur].id,1)});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)render()});
 render();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
